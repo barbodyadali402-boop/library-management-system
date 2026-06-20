@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Library Management System</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>📚 Library Management System</h1>
+    <div id="userBox" class="user-box"></div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button data-tab="books" class="tab-btn active">Books</button>
+    <button data-tab="my" class="tab-btn">My Activity</button>
+    <button data-tab="reports" class="tab-btn staff-only" style="display:none">Reports</button>
+    <button data-tab="auth" class="tab-btn">Login / Register</button>
+  </nav>
+
+  <main>
+    <section id="tab-books" class="tab-content active">
+      <div class="search-bar">
+        <input id="searchInput" placeholder="Search by title, author, ISBN, publisher..." />
+        <label><input type="checkbox" id="availableOnly" /> Available only</label>
+        <button id="searchBtn">Search</button>
+      </div>
+      <div id="addBookBox" class="add-box" style="display:none">
+        <h3>Add a new book</h3>
+        <input id="b_isbn" placeholder="ISBN" />
+        <input id="b_title" placeholder="Title" />
+        <input id="b_author" placeholder="Author" />
+        <input id="b_publisher" placeholder="Publisher" />
+        <input id="b_year" placeholder="Year" />
+        <input id="b_copies" placeholder="Total copies" type="number" value="1" />
+        <button id="addBookBtn">Add Book</button>
+      </div>
+      <div id="booksList" class="grid"></div>
+    </section>
+
+    <section id="tab-my" class="tab-content">
+      <h2>My Borrow History</h2>
+      <div id="myHistory" class="grid"></div>
+      <h2>My Reservations</h2>
+      <div id="myReservations" class="grid"></div>
+    </section>
+
+    <section id="tab-reports" class="tab-content">
+      <h2>Reports</h2>
+      <div class="report-buttons">
+        <button data-report="most-borrowed">Most Borrowed Books</button>
+        <button data-report="active-users">Active Users</button>
+        <button data-report="borrowed-books">Currently Borrowed</button>
+        <button data-report="overdue-books">Overdue Books</button>
+        <button data-report="monthly-stats">Monthly Stats</button>
+      </div>
+      <div id="reportOutput"></div>
+    </section>
+
+    <section id="tab-auth" class="tab-content">
+      <div class="auth-grid">
+        <div class="auth-box">
+          <h2>Login</h2>
+          <input id="login_username" placeholder="Username" />
+          <input id="login_password" type="password" placeholder="Password" />
+          <button id="loginBtn">Login</button>
+          <p class="hint">Default admin: admin / admin123</p>
+        </div>
+        <div class="auth-box">
+          <h2>Register</h2>
+          <input id="reg_username" placeholder="Username" />
+          <input id="reg_email" placeholder="Email" />
+          <input id="reg_fullname" placeholder="Full name" />
+          <input id="reg_password" type="password" placeholder="Password" />
+          <button id="registerBtn">Register</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
